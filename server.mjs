@@ -41,6 +41,6 @@ export function createApp(options = {}) {
   });
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   createApp().listen(Number(process.env.PORT || 3000), "127.0.0.1");
 }
